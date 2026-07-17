@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="glow-title">INVENTORY FLOW CONTROL</h1>
+        </header>
+
+        <div id="db-alert-banner" class="hidden alert-banner">
+            ⚠️ Database Offline: Please start XAMPP MySQL server on port 3307 to enable full inventory functionality.
+        </div>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>Total SKUs</h3>
+                <h2 id="metric-skus" class="neon-cyan-text">0</h2>
+            </div>
+            <div class="stat-card">
+                <h3>Total Valuation</h3>
+                <h2 id="metric-val" class="neon-cyan-text">$0.00</h2>
+            </div>
+            <div class="stat-card">
+                <h3>Low Stock Alerts</h3>
+                <h2 id="metric-low" class="neon-red-text">0</h2>
+            </div>
+            <div class="stat-card">
+                <h3>Out of Stock</h3>
+                <h2 id="metric-empty" class="neon-red-text">0</h2>
+            </div>
+        </section>
+
+        <main class="dashboard-body">
+            <section class="products-panel main-card width-60">
+                <div class="panel-header">
+                    <h2>Products Roster</h2>
+                    <button id="add-btn" class="glow-btn-small">Add Product</button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>SKU</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-rows">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="action-panel width-40">
+                <div class="stock-card main-card margin-bottom-20">
+                    <h2>Adjust Stock</h2>
+                    <div id="no-select-warning" class="warning-state">
+                        <p>Select a product from the roster to adjust stock levels</p>
+                    </div>
+                    <form id="stock-form" class="hidden">
+                        <h4 id="selected-product-title">Product Name</h4>
+                        <div class="form-group">
+                            <label for="stock-action">Action Type</label>
+                            <select id="stock-action">
+                                <option value="IN">Stock In (+)</option>
+                                <option value="OUT">Stock Out (-)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="stock-qty">Quantity</label>
+                            <input type="number" id="stock-qty" min="1" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="stock-notes">Notes</label>
+                            <input type="text" id="stock-notes" placeholder="e.g. Supplier delivery">
+                        </div>
+                        <button type="submit" class="submit-btn">SUBMIT ADJUSTMENT</button>
+                    </form>
+                </div>
+
+                <div class="logs-card main-card">
+                    <h2>Recent Transaction Feed</h2>
+                    <div class="logs-feed" id="logs-feed">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="add-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h2>Add New Product</h2>
+            <form id="add-product-form">
+                <div class="form-group">
+                    <label for="add-name">Product Name</label>
+                    <input type="text" id="add-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="add-sku">SKU</label>
+                    <input type="text" id="add-sku" required>
+                </div>
+                <div class="form-group">
+                    <label for="add-category">Category</label>
+                    <input type="text" id="add-category" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="add-quantity">Initial Stock</label>
+                        <input type="number" id="add-quantity" min="0" value="0" required>
+                    </div>
+                    <div class="form-group half">
+                        <label for="add-price">Unit Price ($)</label>
+                        <input type="number" id="add-price" min="0" step="0.01" value="0.00" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="add-min-stock">Min Stock Alert Level</label>
+                    <input type="number" id="add-min-stock" min="1" value="5" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="close-modal-btn" class="cancel-btn">Cancel</button>
+                    <button type="submit" class="confirm-btn">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
